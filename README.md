@@ -13,6 +13,7 @@ Proyecto fullstack con formulario que integra Google reCAPTCHA v3 para protecci�
 
 - Node.js 18+
 - Clave de sitio y clave secreta de Google reCAPTCHA v3
+- Biblioteca: `react-google-recaptcha-v3` (ya incluida en package.json)
 
 ## Configuración
 
@@ -31,10 +32,14 @@ KEY_CAPTCHA=tu_clave_secreta_de_recaptcha
 
 ### 3. Configurar el cliente
 
-En `client/index.html`, reemplazar `TU_CLAVE_DE_SITIO` con tu clave de sitio:
+En `client/src/main.tsx`, reemplazar `'the_site_key'` con tu clave de sitio en el `GoogleReCaptchaProvider`:
 
-```html
-<script src="https://www.google.com/recaptcha/api.js?render=TU_CLAVE_DE_SITIO"></script>
+```tsx
+<GoogleReCaptchaProvider
+  reCaptchaKey='TU_CLAVE_DE_SITIO'
+>
+   <App />
+</GoogleReCaptchaProvider>
 ```
 
 ## Instalación
@@ -61,11 +66,13 @@ cd client && npm run dev
 
 ### POST /api
 
-Envía el token de reCAPTCHA para validación.
+Envía el token de reCAPTCHA para validación. El token se obtiene automáticamente en el cliente usando el hook `useGoogleReCaptcha`.
 
 **Request:**
 ```json
 {
+  "name": "nombre",
+  "message": "mensaje",
   "token": "token_de_recaptcha"
 }
 ```
